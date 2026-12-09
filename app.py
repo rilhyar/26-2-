@@ -141,8 +141,8 @@ def compare_conditions():
 # 5. 기능 3: 변수 중요도 분석
 # ==========================================
 
-def show_importance():
 
+def show_importance():
     print("\n===== 발전 조건별 변수 중요도 =====")
 
     if not os.path.exists(IMPORTANCE_PATH):
@@ -150,10 +150,8 @@ def show_importance():
         return
 
     importance_df = pd.read_csv(IMPORTANCE_PATH)
-
     importance_df = importance_df.sort_values(
-        by="Importance",
-        ascending=False
+        by="Importance", ascending=False
     )
 
     names = {
@@ -163,16 +161,32 @@ def show_importance():
         "RH": "상대습도"
     }
 
-    for _, row in importance_df.iterrows():
+    max_importance = max(float(importance_df["Importance"].max()), 0)
 
+    print("\n===== 변수 중요도 순위 =====")
+
+    for rank, (_, row) in enumerate(importance_df.iterrows(), start=1):
         feature = row["Feature"]
-        importance = row["Importance"]
+        importance = float(row["Importance"])
+
+        if max_importance > 0:
+            bar_length = int(max(importance, 0) / max_importance * 20)
+        else:
+            bar_length = 0
+
+        bar = "■" * bar_length
 
         print(
-            f"{names[feature]}: {importance:.4f}"
+            f"{rank}위 {names[feature]}: "
+            f"{importance:.4f} | {bar}"
         )
 
-    print("\n중요도는 현재 학습된 모델의 예측에 대한 상대적인 영향력을 나타냅니다.")
+    top_feature = importance_df.iloc[0]["Feature"]
+
+    print(f"\n가장 높은 중요도를 보인 변수: {names[top_feature]}")
+    print("막대 길이는 가장 높은 중요도를 기준으로 나타낸 상대적 크기입니다.")
+    print("중요도는 현재 학습된 모델의 예측에 대한 상대적인 영향력을 나타냅니다.")
+    print("변수 중요도가 인과관계를 의미하는 것은 아닙니다.")
 
 
 # ==========================================
