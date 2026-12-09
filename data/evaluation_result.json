@@ -1,0 +1,12 @@
+{
+    "algorithm": "Extra Trees",
+    "r2_score": 0.9601691520834107,
+    "mae": 2.3843977492841626,
+    "rmse": 3.4214096748806915,
+    "best_parameters": {
+        "n_estimators": 300,
+        "min_samples_split": 2,
+        "min_samples_leaf": 1,
+        "max_depth": 30
+    }
+}

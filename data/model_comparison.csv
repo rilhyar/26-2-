@@ -1,0 +1,5 @@
+Algorithm,Mean CV R2
+Extra Trees,0.9603230434774425
+Random Forest,0.9598100540359538
+Gradient Boosting,0.947948400490281
+Linear Regression,0.9282433652813843
