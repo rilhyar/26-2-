@@ -70,16 +70,26 @@ def get_conditions(number=""):
 # 3. 기능 1: 전력 생산량 예측
 # ==========================================
 
+  
 def predict_generation():
-
     print("\n===== 전력 생산량 예측 =====")
-
     conditions = get_conditions()
-
     prediction = model.predict(conditions)[0]
+
+    labels = {
+        "AT": "온도 (℃)",
+        "V": "배기 진공도 (cmHg)",
+        "AP": "대기압 (mbar)",
+        "RH": "상대습도 (%)"
+    }
+
+    print("\n===== 입력한 발전 조건 =====")
+    for feature, label in labels.items():
+        print(f"{label}: {conditions.iloc[0][feature]}")
 
     print("\n===== 예측 결과 =====")
     print(f"예상 전력 생산량: {prediction:.2f} MW")
+
 
 
 # ==========================================
