@@ -96,10 +96,9 @@ def predict_generation():
 # 4. 기능 2: 두 발전 조건 비교
 # ==========================================
 
+
 def compare_conditions():
-
     print("\n===== 발전 조건 비교 =====")
-
     condition_a = get_conditions("A")
     condition_b = get_conditions("B")
 
@@ -108,10 +107,24 @@ def compare_conditions():
 
     difference = prediction_b - prediction_a
 
+    labels = {
+        "AT": "온도 (℃)",
+        "V": "배기 진공도 (cmHg)",
+        "AP": "대기압 (mbar)",
+        "RH": "상대습도 (%)"
+    }
+
+    print("\n===== 발전 조건별 입력값 비교 =====")
+    for feature, label in labels.items():
+        value_a = condition_a.iloc[0][feature]
+        value_b = condition_b.iloc[0][feature]
+        print(f"{label}: A {value_a:.2f} / B {value_b:.2f}")
+
     print("\n===== 조건 비교 결과 =====")
     print(f"조건 A 예상 발전량: {prediction_a:.2f} MW")
     print(f"조건 B 예상 발전량: {prediction_b:.2f} MW")
     print(f"예상 발전량 차이: {abs(difference):.2f} MW")
+    print(f"B 기준 발전량 변화: {difference:+.2f} MW")
 
     if difference > 0:
         print("조건 B의 예상 발전량이 더 높습니다.")
@@ -119,6 +132,9 @@ def compare_conditions():
         print("조건 A의 예상 발전량이 더 높습니다.")
     else:
         print("두 조건의 예상 발전량이 같습니다.")
+
+    print("\n※ 입력 조건에 따른 모델 예측값 비교이며, 실제 발전량의 인과관계를 의미하지 않습니다.")
+
 
 
 # ==========================================
